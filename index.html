@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disney Event | Luxury Celebrations</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #100819;
+    color: white;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(20, 10, 30, 0.96);
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #b99752;
+}
+
+.logo {
+    color: #e8c77e;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #e8c77e;
+}
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background:
+    linear-gradient(rgba(10,5,18,.55),rgba(10,5,18,.85)),
+    url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=2000&q=90");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    color: #f2d18b;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #f3d995, #b68b45);
+    color: #1b1023;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(240,211,148,.3);
+}
+
+section {
+    padding: 80px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    color: #e8c77e;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #c8bdcf;
+}
+
+.events {
+    background: #170d21;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 28px;
+}
+
+.card {
+    background: #24172e;
+    border: 1px solid #8e7041;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.4s;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(218,175,95,.2);
+    border-color: #f0d394;
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 24px;
+}
+
+.card h3 {
+    color: #f0d394;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #d0c6d5;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.about {
+    text-align: center;
+    background: #100819;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    color: #d0c6d5;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.packages {
+    background: #170d21;
+}
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.package-card {
+    background: #24172e;
+    border: 1px solid #b99752;
+    border-radius: 10px;
+    padding: 35px 25px;
+    text-align: center;
+}
+
+.package-card h3 {
+    color: #f0d394;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.package-card p {
+    color: #d0c6d5;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: #d0c6d5;
+    margin: 15px 0;
+}
+
+.contact form {
+    max-width: 550px;
+    margin: 30px auto 0;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #8e7041;
+    border-radius: 5px;
+    background: #24172e;
+    color: white;
+    font-family: inherit;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #c8bdcf;
+}
+
+footer {
+    background: #08040d;
+    text-align: center;
+    padding: 25px;
+    color: #c8bdcf;
+    border-top: 1px solid #8e7041;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    section {
+        padding: 60px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">👑 DISNEY EVENT</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#about">About</a>
+        <a href="#packages">Packages</a>
+        <a href="#contact">Contact</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Make Every Moment Magical</h1>
+        <p>We create extraordinary celebrations, unforgettable memories and beautiful experiences for every special occasion.</p>
+        <a href="#events" class="btn">EXPLORE EVENTS</a>
+    </div>
+</section>
+
+<section class="events" id="events">
+
+    <div class="section-title">
+        <h2>Our Signature Events</h2>
+        <p>Discover the perfect celebration for your special moments.</p>
+    </div>
+
+    <div class="event-grid">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="Wedding">
+            <div class="card-content">
+                <h3>Wedding Events</h3>
+                <p>Elegant wedding decorations and unforgettable celebrations.</p>
+                <a href="#booking" class="btn" onclick="selectEvent('Wedding')">Book Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=85" alt="Birthday">
+            <div class="card-content">
+                <h3>Birthday Parties</h3>
+                <p>Beautiful birthday themes and joyful party experiences.</p>
+                <a href="#booking" class="btn" onclick="selectEvent('Birthday')">Book Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=85" alt="Concert">
+            <div class="card-content">
+                <h3>Music Concerts</h3>
+                <p>Exciting music shows with amazing stage experiences.</p>
+                <a href="#booking" class="btn" onclick="selectEvent('Concert')">Book Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=85" alt="Corporate">
+            <div class="card-content">
+                <h3>Corporate Events</h3>
+                <p>Professional meetings, conferences and business celebrations.</p>
+                <a href="#booking" class="btn" onclick="selectEvent('Corporate')">Book Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=85" alt="College">
+            <div class="card-content">
+                <h3>College Events</h3>
+                <p>Memorable culturals, college festivals and special functions.</p>
+                <a href="#booking" class="btn" onclick="selectEvent('College')">Book Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=800&q=85" alt="Private Party">
+            <div class="card-content">
+                <h3>Private Parties</h3>
+                <p>Personalized celebrations designed around your ideas.</p>
+                <a href="#booking" class="btn" onclick="selectEvent('Private Party')">Book Now</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="section-title">
+        <h2>About Disney Event</h2>
+    </div>
+
+    <div class="about-content">
+        Disney Event is your destination for premium event planning.
+        From beautiful weddings to exciting concerts, we bring creativity,
+        elegance and professional planning together to make every occasion special.
+        Our goal is to turn your ideas into unforgettable memories.
+    </div>
+</section>
+
+<section class="packages" id="packages">
+    <div class="section-title">
+        <h2>Our Event Packages</h2>
+        <p>Choose a package that suits your celebration.</p>
+    </div>
+
+    <div class="package-grid">
+
+        <div class="package-card">
+            <h3>Silver</h3>
+            <p>Basic event planning<br>Simple decorations<br>Venue arrangement</p>
+            <a href="#booking" class="btn">Choose Package</a>
+        </div>
+
+        <div class="package-card">
+            <h3>Gold</h3>
+            <p>Premium decorations<br>Photography arrangement<br>Event coordination</p>
+            <a href="#booking" class="btn">Choose Package</a>
+        </div>
+
+        <div class="package-card">
+            <h3>Platinum</h3>
+            <p>Luxury decorations<br>Complete event planning<br>Premium experience</p>
+            <a href="#booking" class="btn">Choose Package</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="contact" id="booking">
+    <div class="section-title">
+        <h2>Book Your Event</h2>
+        <p>Fill in your details to send a booking request.</p>
+    </div>
+
+    <form id="bookingForm">
+        <input type="text" id="customerName" placeholder="Your Full Name" required>
+        <input type="email" id="customerEmail" placeholder="Your Email Address" required>
+        <input type="tel" id="customerPhone" placeholder="Phone Number" required>
+
+        <select id="eventType" required>
+            <option value="">Select Event Type</option>
+            <option>Wedding</option>
+            <option>Birthday</option>
+            <option>Concert</option>
+            <option>Corporate</option>
+            <option>College</option>
+            <option>Private Party</option>
+        </select>
+
+        <input type="date" id="eventDate" required>
+        <textarea id="eventMessage" rows="4" placeholder="Tell us about your event"></textarea>
+
+        <button type="submit" class="btn">SUBMIT BOOKING</button>
+    </form>
+</section>
+
+<section class="contact" id="contact">
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Let's make your special day extraordinary.</p>
+    </div>
+
+    <p>📧 Email: info@disneyevent.com</p>
+    <p>📞 Phone: +91 98765 43210</p>
+    <p>📍 Location: Coimbatore, Tamil Nadu, India</p>
+</section>
+
+<footer>
+    <p>© 2026 Disney Event. All Rights Reserved.</p>
+    <p>Designed for Beautiful Celebrations 👑</p>
+</footer>
+
+<script>
+function selectEvent(eventName) {
+    document.getElementById("eventType").value = eventName;
+}
+
+document.getElementById("bookingForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value;
+    const email = document.getElementById("customerEmail").value;
+    const phone = document.getElementById("customerPhone").value;
+    const eventType = document.getElementById("eventType").value;
+    const date = document.getElementById("eventDate").value;
+
+    const booking = {
+        name: name,
+        email: email,
+        phone: phone,
+        event: eventType,
+        date: date,
+        message: document.getElementById("eventMessage").value
+    };
+
+    let bookings = JSON.parse(localStorage.getItem("disneyBookings")) || [];
+    bookings.push(booking);
+    localStorage.setItem("disneyBookings", JSON.stringify(bookings));
+
+    alert("Thank you, " + name + "! Your " + eventType + " booking request has been saved.");
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
